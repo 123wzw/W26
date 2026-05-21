@@ -1,0 +1,30 @@
+[package]
+name = "password-manager"
+version = "0.1.0"
+description = "A secure password manager desktop app"
+authors = ["you"]
+edition = "2021"
+
+[lib]
+name = "password_manager_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "1.5", features = [] }
+
+[dependencies]
+tauri = { version = "1.5", features = ["shell-open"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+rusqlite = { version = "0.29", features = ["bundled"] }
+argon2 = "0.5"
+rand = "0.8"
+aes-gcm = "0.10"
+base64 = "0.21"
+thiserror = "1.0"
+tokio = { version = "1.0", features = ["full"] }
+zeroize = { version = "1.7", features = ["derive"] }
+
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]
